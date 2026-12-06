@@ -1,0 +1,247 @@
+/* בורסת השמן — שכבת ההצגה */
+.show-ctl{display:flex; align-items:center; gap:8px}
+.icon-btn.off{background:#f1d9d3; border-color:var(--stamp)}
+.auto-btn{
+  font-family:"Suez One"; font-size:.95rem; padding:9px 16px; border-radius:999px;
+  background:var(--teal); color:#fff; box-shadow:0 3px 0 var(--teal-deep); white-space:nowrap;
+}
+.auto-btn.on{background:var(--stamp); box-shadow:0 3px 0 #7d2a1d; animation:autopulse 1.6s infinite}
+@keyframes autopulse{50%{filter:brightness(1.18)}}
+
+.snd-hint{
+  text-align:center; font-size:.98rem; background:var(--ink); color:var(--paper-2);
+  border-radius:999px; padding:6px 16px; margin:8px auto 0; width:max-content; max-width:100%;
+  animation:hintbob 2.2s ease-in-out infinite;
+}
+@keyframes hintbob{50%{transform:translateY(-3px)}}
+
+/* ----- בורסה חיה ----- */
+.ticker{
+  display:flex; align-items:stretch; margin-top:6px; border-radius:10px; overflow:hidden;
+  background:var(--ink); color:var(--paper-2); height:42px; box-shadow:var(--shadow);
+}
+.tk-label{
+  display:flex; align-items:center; gap:8px; padding:0 16px; font-family:"Suez One"; font-size:1rem;
+  background:var(--stamp); color:#fff; white-space:nowrap; z-index:2; box-shadow:-6px 0 12px rgba(0,0,0,.25);
+}
+.tk-label i{width:10px; height:10px; border-radius:50%; background:#fff; animation:livedot 1s infinite}
+@keyframes livedot{50%{opacity:.2}}
+.tk-view{position:relative; flex:1; overflow:hidden; direction:rtl}
+.tk-track{position:absolute; top:0; right:0; height:100%; display:flex; align-items:center; white-space:nowrap; will-change:transform}
+.tk-seg{display:inline-flex; align-items:center}
+.tk-it{font-size:1.05rem; padding:0 6px; display:inline-flex; align-items:center; gap:7px}
+.tk-it b.up{color:#7fd3a6} .tk-it b.down{color:#ff8b73}
+.tk-it em{font-style:normal; color:#c8b592; font-size:.92rem}
+.tk-it.hot{background:var(--stamp); color:#fff; border-radius:6px; padding:3px 12px; font-family:"Suez One"}
+.tk-it.team i{width:10px; height:10px; border-radius:50%}
+.tk-it.team{color:var(--amber)}
+.tk-sep{color:var(--amber); padding:0 14px; opacity:.8}
+
+/* ----- אפקטים ----- */
+#fx{position:fixed; inset:0; pointer-events:none; z-index:200; overflow:hidden}
+.fx-item{position:absolute; will-change:transform,opacity}
+.fx-p svg{width:100%; height:100%; display:block}
+.fx-num{font-family:"Suez One"; font-size:2.6rem; text-shadow:0 3px 0 rgba(0,0,0,.35); white-space:nowrap}
+.fx-num.up{color:#ffd28a} .fx-num.down{color:#ff8b73}
+.fx-flash{position:fixed; inset:0; z-index:150; pointer-events:none}
+.jug-card.win-pop{animation:winpop .9s}
+@keyframes winpop{20%{transform:scale(1.18) rotate(-3deg); background:rgba(214,127,38,.35)} 50%{transform:scale(1.1) rotate(2deg)} 100%{transform:none}}
+.jug-card.lose-hit{animation:losehit .7s}
+@keyframes losehit{0%,100%{transform:none} 15%{transform:translateX(-10px) rotate(-3deg); background:rgba(179,64,46,.5)} 30%{transform:translateX(10px) rotate(3deg)} 45%{transform:translateX(-7px)} 60%{transform:translateX(7px)} 80%{transform:translateX(-3px)}}
+.bluff-verdict.slam, .stamp-big.slam{animation:slam .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slam{0%{transform:scale(4) rotate(-12deg); opacity:0} 55%{transform:scale(.9) rotate(2deg); opacity:1} 100%{transform:scale(1) rotate(-2deg)}}
+.bluff-verdict{display:inline-block}
+.bluff-verdict.truth{text-shadow:0 0 30px rgba(47,111,104,.35)}
+.bluff-verdict.lie{text-shadow:0 0 30px rgba(179,64,46,.35)}
+
+/* ----- וילון שלב ----- */
+.curtain{
+  position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background:radial-gradient(ellipse at 50% 55%, #3a2a1c 0%, #1b1410 70%); color:var(--paper-2); text-align:center; padding:24px;
+  animation:cuin .45s ease-out; cursor:pointer;
+}
+.curtain.out{animation:cuout .38s ease-in forwards}
+@keyframes cuin{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+@keyframes cuout{to{opacity:0; transform:scale(1.08)}}
+.cu-kicker{font-family:"Suez One"; font-size:clamp(1.3rem,3.2vw,2.6rem); color:var(--amber); letter-spacing:.04em; animation:cuk .9s .35s both}
+.cu-name{font-family:"Suez One"; font-size:clamp(3rem,11vw,10rem); line-height:1.05; color:#fff3dc; text-shadow:0 0 40px rgba(214,127,38,.6), 0 6px 0 rgba(0,0,0,.4); animation:cun .7s 1.3s cubic-bezier(.2,1.5,.4,1) both; opacity:0}
+.cu-tag{font-size:clamp(1.1rem,2.4vw,2rem); color:#d7c3a0; max-width:24ch; animation:cuk .8s 1.9s both}
+@keyframes cuk{from{opacity:0; transform:translateY(24px)}to{opacity:1; transform:none}}
+@keyframes cun{from{opacity:0; transform:scale(3.2) rotate(-6deg)}to{opacity:1; transform:scale(1) rotate(-1.5deg)}}
+.cu-flames{display:flex; gap:clamp(8px,2vw,22px); margin-bottom:18px}
+.cu-flames i{width:clamp(18px,3.4vw,44px); height:clamp(26px,4.8vw,62px); color:var(--amber); animation:flick .5s calc(var(--i)*.08s) infinite alternate, cuk .6s calc(var(--i)*.09s) both; filter:drop-shadow(0 0 14px rgba(214,127,38,.9))}
+.cu-flames i:nth-child(even){color:#f4b04a}
+.cu-flames svg{width:100%; height:100%}
+@keyframes flick{from{transform:scaleY(.88) rotate(-4deg)}to{transform:scaleY(1.08) rotate(4deg)}}
+
+/* ----- מתח ----- */
+.suspense{
+  position:fixed; inset:0; z-index:110; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px;
+  background:rgba(20,14,10,.9); color:#fff3dc; animation:cuin .3s ease-out;
+}
+.su-text{font-family:"Suez One"; font-size:clamp(2.4rem,8vw,7rem); text-align:center; text-shadow:0 0 30px rgba(214,127,38,.8); animation:supulse .5s infinite alternate}
+@keyframes supulse{to{transform:scale(1.07)}}
+.su-dots{display:flex; gap:18px}
+.su-dots i{width:clamp(14px,2.2vw,28px); height:clamp(14px,2.2vw,28px); border-radius:50%; background:var(--amber); animation:dots 1s infinite}
+.su-dots i:nth-child(2){animation-delay:.2s} .su-dots i:nth-child(3){animation-delay:.4s}
+@keyframes dots{0%,100%{transform:scale(.4); opacity:.4}50%{transform:scale(1.3); opacity:1}}
+
+/* ----- ספירה לאחור ----- */
+.show-timer{background:rgba(20,14,10,.94); z-index:100}
+.st-box{width:min(1100px,100%); text-align:center; color:#fff3dc}
+.st-title{font-family:"Suez One"; font-size:clamp(1.6rem,4vw,3.4rem); color:var(--amber)}
+.st-num{font-family:"Suez One"; font-size:clamp(7rem,32vw,24rem); line-height:1; font-variant-numeric:tabular-nums; margin:.05em 0; text-shadow:0 0 50px rgba(214,127,38,.5)}
+.st-num.pre{color:var(--amber); font-size:clamp(9rem,40vw,30rem)}
+.st-num.hot{color:#ff6d52; text-shadow:0 0 60px rgba(255,80,50,.8)}
+.st-num.pulse{animation:numpulse .5s cubic-bezier(.2,1.6,.4,1)}
+.st-num.done{color:#ff4a2e; animation:blink .5s 6}
+@keyframes numpulse{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.st-sub{font-family:"Suez One"; min-height:1.4em; font-size:clamp(1.4rem,4vw,3rem); color:#e8d5b0}
+.st-bar{height:clamp(12px,2vw,22px); border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; margin:16px auto 0; max-width:900px}
+.st-bar i{display:block; height:100%; background:linear-gradient(90deg,#ff6d52,var(--amber)); width:100%}
+.st-row{justify-content:center}
+.st-row .btn-ghost{color:#e8d5b0; border-color:rgba(255,255,255,.3)}
+.st-box.over{animation:none}
+
+/* ----- מבזק שוק ----- */
+.show-event{background:rgba(25,10,8,.9); z-index:130; animation:evin .25s ease-out}
+.show-event.out{animation:cuout .28s ease-in forwards}
+@keyframes evin{from{opacity:0}to{opacity:1}}
+.ev-box{width:min(1200px,100%); text-align:center; color:#fff3dc; position:relative; padding:clamp(18px,3vw,44px)}
+.ev-bars{position:absolute; inset:0; border:4px solid var(--stamp); border-radius:18px; animation:evborder .5s infinite alternate; pointer-events:none}
+@keyframes evborder{from{box-shadow:0 0 0 rgba(255,60,40,0); border-color:#7d2a1d}to{box-shadow:0 0 70px rgba(255,60,40,.8) inset, 0 0 40px rgba(255,60,40,.6); border-color:#ff5a3d}}
+.ev-label{display:inline-flex; align-items:center; gap:14px; font-family:"Suez One"; background:var(--stamp); color:#fff; padding:6px 26px; border-radius:6px; font-size:clamp(1.2rem,3vw,2.4rem); letter-spacing:.05em; animation:livedot 1s infinite}
+.ev-label i{width:14px; height:14px; border-radius:50%; background:#fff}
+.ev-title{font-family:"Suez One"; font-size:clamp(2.8rem,9vw,8rem); line-height:1.05; margin:.22em 0 .12em; text-shadow:0 6px 0 rgba(0,0,0,.4), 0 0 40px rgba(255,90,60,.5); animation:cun .6s .15s cubic-bezier(.2,1.5,.4,1) both}
+.ev-text{font-size:clamp(1.3rem,3vw,2.6rem); line-height:1.5; max-width:30ch; margin:0 auto; color:#f1dfc0; animation:cuk .6s .5s both}
+.ev-chips{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px; min-height:3.2rem}
+.ev-chip{font-size:clamp(1.2rem,2.6vw,2.2rem); padding:6px 22px; border-radius:999px; background:rgba(255,255,255,.12); animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.ev-chip b{font-family:"Suez One"; margin-inline-start:6px}
+.ev-chip.up b{color:#7fd3a6} .ev-chip.down b{color:#ff8b73}
+.ev-row{justify-content:center; margin-top:14px}
+.announce{position:fixed; left:50%; top:50%; z-index:160; font-family:"Suez One"; font-size:clamp(3rem,12vw,9rem); color:#fff3dc; background:rgba(34,48,58,.78); padding:.15em .5em; border-radius:20px; pointer-events:none; text-shadow:0 0 30px rgba(214,127,38,.9); white-space:nowrap; transform:translate(-50%,-50%)}
+
+/* ----- הגדרות ----- */
+.sw-row{display:flex; align-items:center; gap:14px; padding:12px 4px; border-bottom:1px dashed var(--line); cursor:pointer}
+.sw-t{flex:1; display:flex; flex-direction:column; gap:2px}
+.sw-t b{font-weight:700; font-size:1.1rem} .sw-t small{color:var(--ink-soft); font-size:.9rem}
+.sw-row input{position:absolute; opacity:0; pointer-events:none}
+.sw-i{width:52px; height:30px; border-radius:99px; background:#b9ae98; position:relative; transition:background .2s; flex:none}
+.sw-i::after{content:""; position:absolute; top:3px; inset-inline-start:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:inset .2s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw-row input:checked + .sw-i{background:var(--teal)}
+.sw-row input:checked + .sw-i::after{inset-inline-start:25px}
+
+/* ----- סרגל מצב אוטומטי ----- */
+#autobar{display:none}
+
+/* ============ מצב טלוויזיה ============ */
+html.tv{font-size:clamp(16px,min(1.12vw,2.05vh),32px)}
+html.tv,.tv body{height:100%; overflow:hidden}
+.tv body{display:flex; flex-direction:column; min-height:0}
+.tv #app{flex:1; min-height:0; display:flex; flex-direction:column; padding-bottom:.4rem}
+.tv .scorebar{position:relative; flex:none; inset-inline:auto}
+.tv .topbar{flex:none} .tv .ticker{flex:none} .tv #autobar{flex:none} .tv .snd-hint{flex:none}
+.tv #app{max-width:none; padding-inline:2vw}
+.tv .stage::after{inset:.5rem}
+.tv .stage{flex:1; min-height:0; overflow-x:hidden; overflow-y:auto; margin:.5rem 0 .6rem; display:flex; flex-direction:column; align-items:center; justify-content:safe center; text-align:center; padding:2rem 3rem}
+.tv .stage > *{max-width:100%}
+.tv .h-title{font-size:4.4rem}
+.tv .hero .h-title{font-size:7.4rem}
+.tv .hero .tagline{font-size:2.2rem}
+.tv .lead{font-size:2rem; max-width:40ch; margin-inline:auto}
+.tv .kicker{font-size:1.4rem}
+.tv .host-tip{justify-content:center; font-size:1.2rem; margin-inline:auto}
+.tv .q-text{font-size:3.4rem; line-height:1.3; max-width:26ch; margin-inline:auto}
+.tv .q-options{grid-template-columns:1fr 1fr; max-width:1500px; width:100%; gap:1rem; margin-inline:auto}
+.tv .opt{font-size:2rem; padding:1.1rem 1.4rem; border-radius:16px}
+.tv .opt .letter{width:3rem; height:3rem; font-size:1.5rem}
+.tv .bluff-card{max-width:1500px}
+.tv .bluff-headline{font-size:3.2rem; line-height:1.3; min-height:0; margin-block:.4rem}
+.tv .bluff-stake{font-size:1.6rem; padding:.3rem 1.6rem}
+.tv .bluff-verdict{font-size:5rem; line-height:1.1}
+.tv .bluff-explain{font-size:1.9rem; max-width:44ch}
+.tv .bluff-src{font-size:1.2rem}
+.tv .btn{font-size:2rem; padding:1.1rem 3rem}
+.tv .btn-ghost{font-size:1.4rem}
+.tv .btn-row{justify-content:center; margin-top:1.2rem}
+.tv .chip{font-size:1.7rem; padding:.7rem 1.6rem}
+.tv .pick-label{font-size:1.7rem}
+.tv .team-chips{justify-content:center}
+.tv .lot-sealed{width:15rem; height:15rem}
+.tv .lot-card, .tv .chaos-brief{max-width:1500px}
+.tv .chaos-name{font-size:5rem}
+.tv .chaos-text{font-size:2.2rem; max-width:40ch; margin-inline:auto}
+.tv .place-row{justify-content:center}
+.tv .place-row .plabel{font-size:1.7rem; width:auto}
+.tv .final-q{font-size:4.2rem; max-width:20ch}
+.tv .wager-list{max-width:900px}
+.tv .wager-item .wname{font-size:2rem}
+.tv .stamp-big{font-size:2.6rem}
+.tv .winner-name{font-size:8rem}
+.tv .winner-stamp{font-size:3.8rem}
+.tv .standings{max-width:900px}
+.tv .standing-row{font-size:2.2rem; padding:.6rem 1.6rem}
+.tv .scorebar{padding:12px 20px calc(12px + env(safe-area-inset-bottom)); gap:1.2vw; justify-content:center}
+.tv .jug-card{max-width:340px; min-width:0; padding:10px 14px; border-radius:16px}
+.tv .jug-card .jname{font-size:1.5rem}
+.tv .jug-svg{width:2.6rem; height:3.4rem}
+.tv .jug-drops{font-size:2.2rem; line-height:1}
+.tv .jug-card .miracle-flag,.tv .jug-card .badge-flag{font-size:1rem}
+.tv .topbar{padding:14px 4px}
+.tv .brand .brand-name{font-size:2rem}
+.tv .act-stamp{width:2.6rem; height:2.6rem; font-size:1.2rem}
+.tv .pot-chip{font-size:1.5rem; padding:.5rem 1.4rem}
+.tv .icon-btn{width:3.4rem; height:3.4rem}
+.tv .icon-btn svg{width:2.2rem; height:2.2rem}
+.tv .auto-btn{font-size:1.3rem; padding:.7rem 1.4rem}
+.tv .ticker{height:3.2rem; border-radius:14px}
+.tv .tk-label{font-size:1.4rem; padding:0 1.4rem}
+.tv .tk-it{font-size:1.5rem}
+.tv .tk-it em{font-size:1.3rem}
+.tv .snd-hint{font-size:1.4rem}
+.tv #autobar{font-size:1.6rem}
+
+#autobar.on{display:flex}
+#autobar{
+  align-items:center; gap:14px; margin-top:8px; background:var(--paper-3); border:1.5px solid var(--line);
+  border-radius:12px; padding:8px 16px; position:relative; overflow:hidden; font-size:1.05rem;
+}
+.ab-fill{position:absolute; inset-block:0; inset-inline-start:0; background:rgba(214,127,38,.28); width:0; transition:width .25s linear; z-index:0}
+.ab-label,.ab-time,.ab-pause{position:relative; z-index:1}
+.ab-label{flex:1; font-family:"Suez One"}
+.ab-time{font-family:"Suez One"; font-size:1.8em; color:var(--stamp); min-width:1.6em; text-align:center}
+.ab-pause{font-family:"Suez One"; padding:6px 16px; border-radius:999px; background:var(--ink); color:var(--paper-2)}
+
+/* ----- טלפון ----- */
+@media (max-width:640px){
+  .show-ctl{gap:6px; flex-wrap:wrap}
+  .auto-btn{font-size:.85rem; padding:8px 12px}
+  .ticker{height:36px}
+  .tk-label{padding:0 10px; font-size:.85rem}
+  .tk-it{font-size:.95rem}
+  .snd-hint{font-size:.88rem}
+  .fx-num{font-size:2rem}
+  .ev-box{padding:16px 10px}
+}
+@media (prefers-reduced-motion: reduce){ .curtain,.suspense,.show-event{animation:none} }
+
+.tv .stage .fit{display:flex; flex-direction:column; align-items:center; text-align:center}
+.tv .stage .fit > *{max-width:100%}
+
+.tv .jug-card{padding:6px 12px; gap:0}
+.tv .jug-card .jname{font-size:1.25rem}
+.tv .jug-svg{width:2.1rem; height:2.7rem}
+.tv .jug-drops{font-size:1.9rem}
+.tv .scorebar{padding-block:8px}
+
+.tv .hero .h-title{font-size:5.2rem}
+.tv .hero{padding:0}
+.tv .hero-rule{margin-top:.8rem; padding:.5rem 0; font-size:1.3rem}
+.tv .setup{display:grid; grid-template-columns:1.2fr 1fr; gap:.4rem 3rem; text-align:start; width:min(1500px,100%); margin-top:1rem}
+.tv .setup h3{grid-column:1; margin:0 0 .4rem; font-size:1.6rem}
+.tv .setup .teamcount{grid-column:1; margin-bottom:.6rem}
+.tv .setup .team-inputs{grid-column:1; grid-template-columns:1fr 1fr; align-content:start}
+.tv .setup .props{grid-column:2; grid-row:1 / span 3; margin:0; max-width:none}
+.tv .setup .props li{font-size:1.3rem}
+.tv .team-inputs input{font-size:1.4rem}
+.tv .tc-btn{width:3.4rem; height:3.4rem; font-size:1.6rem}
